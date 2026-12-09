@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --color-leaf-50: #f0fdf4;
+  --color-leaf-100: #dcfce7;
+  --color-leaf-500: #22c55e;
+  --color-leaf-600: #16a34a;
+  --color-leaf-700: #15803d;
+  --color-turmeric: #f59e0b;
+  --color-sambar: #f97316;
+  --color-water: #0ea5e9;
+  --color-protein: #8b5cf6;
+  --color-chili: #ef4444;
+  --color-ink: #1f2937;
+  --animate-pop: pop 0.35s ease-out;
+  --animate-rise: rise 0.4s ease-out both;
+}
+
+@keyframes pop { 0% { transform: scale(0.9); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes rise { 0% { transform: translateY(10px); opacity: 0 } 100% { transform: translateY(0); opacity: 1 } }
+@keyframes wave { 0% { transform: translateX(0) } 100% { transform: translateX(-50%) } }
+@keyframes confetti { 0% { transform: translateY(0) rotate(0) } 100% { transform: translateY(120px) rotate(540deg); opacity: 0 } }
+
+html { -webkit-tap-highlight-color: transparent; }
+body {
+  color: var(--color-ink);
+  background: radial-gradient(1200px 600px at 10% -10%, #fef3c7 0%, transparent 60%),
+              radial-gradient(900px 500px at 110% 10%, #dcfce7 0%, transparent 55%), #fbfaf6;
+  min-height: 100dvh;
+  overscroll-behavior-y: none;
+}
+.safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 84px); }
+.safe-top { padding-top: max(env(safe-area-inset-top), 12px); }
+@utility card { @apply rounded-3xl bg-white/90 shadow-[0_6px_24px_-12px_rgba(0,0,0,0.18)] ring-1 ring-black/5 backdrop-blur; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-semibold transition active:scale-95 disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-leaf-600 text-white shadow-lg shadow-leaf-600/25 hover:bg-leaf-700; }
+@utility btn-soft { @apply btn bg-leaf-50 text-leaf-700 ring-1 ring-leaf-100 hover:bg-leaf-100; }
+@utility btn-ghost { @apply btn bg-transparent text-gray-600 hover:bg-black/5; }
+@utility input { @apply w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base outline-none transition focus:border-leaf-500 focus:ring-4 focus:ring-leaf-100; }
+@utility label { @apply mb-1 block text-sm font-semibold text-gray-600; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm font-medium transition active:scale-95; }
+@utility chip-on { @apply chip border-leaf-600 bg-leaf-600 text-white; }
+@utility chip-off { @apply chip border-gray-200 bg-white text-gray-700; }
+@utility h-title { @apply text-2xl font-extrabold tracking-tight; }
+@utility muted { @apply text-sm text-gray-500; }
+.wave { animation: wave 3s linear infinite; }

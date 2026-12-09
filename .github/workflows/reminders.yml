@@ -1,0 +1,12 @@
+# Alternative to Supabase pg_cron: GitHub Actions calls the reminder endpoint every 5 minutes.
+# Add repository secrets APP_URL (e.g. https://fitfam.vercel.app) and CRON_SECRET.
+# Note: GitHub may delay scheduled runs by several minutes at busy times.
+name: reminders
+on:
+  schedule: [{ cron: "*/5 * * * *" }]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -X POST "${{ secrets.APP_URL }}/api/cron/reminders" -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
