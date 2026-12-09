@@ -86,6 +86,10 @@ function num(row: any, keys: string[]): any {
   for (const k of keys) if (r[k] !== null && r[k] !== undefined) r[k] = Number(r[k]);
   return r;
 }
+const EDITABLE_PROFILE_COLUMNS = ["display_name", "sex", "age", "height_cm", "start_weight_kg", "target_weight_kg",
+  "activity_level", "diet_type", "medical_conditions", "medications", "allergies", "restrictions", "wake_time", "sleep_time",
+  "meal_times", "exercise_prefs", "pace", "calorie_target_override", "water_target_ml", "pantry", "timezone",
+  "share_progress", "onboarded"] as const;
 const MEAL_NUM = ["kcal", "protein", "carbs", "fat", "fibre", "kcal_low", "kcal_high"];
 const PROFILE_NUM = ["height_cm", "start_weight_kg", "target_weight_kg"];
 
@@ -156,9 +160,10 @@ class SupabaseRepo implements Repo {
   }
   async updateProfile(patch: Partial<Profile>) {
     const id = await this.uid();
-    // never send server-controlled columns
-    const { id: _i, family_id: _f, ...safe } = patch as Profile;
-    void _i; void _f;
+    // Only send columns users may edit (id, family_id, created_at, updated_at are server-controlled
+    // and column privileges reject the whole update if any of them is included).
+    const safe: Record<string, unknown> = {};
+    for (const k of EDITABLE_PROFILE_COLUMNS) if (k in patch) safe[k] = (patch as Record<string, unknown>)[k];
     const d = this.ok(await this.sb.from("profiles").update(safe).eq("id", id).select("*").single());
     return fixProfile(d);
   }
