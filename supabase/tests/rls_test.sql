@@ -43,7 +43,7 @@ set request.jwt.claim.sub = '33333333-3333-3333-3333-333333333333';
 select 'Z sees families (expect 0)', count(*) from families;
 select 'Z board rows (expect 0)', count(*) from family_board(current_date - 6, current_date);
 select 'Z sees weights (expect 0)', count(*) from weight_logs;
-do $$ begin perform 1 from reminder_sends; raise notice 'reminder_sends readable but empty via RLS'; end $$;
+do $$ begin perform 1 from reminder_sends; raise notice 'reminder_sends: no rows visible'; exception when insufficient_privilege then raise notice 'OK reminder_sends is server-only'; end $$;
 select save_push_subscription('https://push.example/abc','k','a','test');
 set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
 select save_push_subscription('https://push.example/abc','k','a','test');

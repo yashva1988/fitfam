@@ -63,7 +63,7 @@ Tables: `profiles`, `families`, `meal_logs` (items JSONB), `water_logs`, `weight
 
 ### a) Supabase (database + login), free
 1. Create a project at https://supabase.com and pick the **Mumbai (ap-south-1)** region.
-2. Open **SQL Editor**, paste all of `supabase/migrations/0001_init.sql` and click **Run**.
+2. Open **SQL Editor**, paste all of `supabase/migrations/0001_init.sql` and click **Run**. Then do the same with `supabase/migrations/0002_grants.sql`.
 3. Go to **Authentication → URL Configuration** and set Site URL to your app URL (after step c).
    *Optional:* under Authentication → Providers → Email, turn off "Confirm email" so the two of you can sign up instantly.
 4. Go to **Project Settings → API** and copy the `Project URL`, the `anon` key and the `service_role` key.
